@@ -1,7 +1,7 @@
 name: Project catalog
 on:
   schedule:
-    - cron: '37 9 * * *'
+    - cron: '0 21 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,7 +31,10 @@ jobs:
           branch="catalog/$(git write-tree)"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public project catalog'
           gitgh() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
-          if [ -z "$(gitgh ls-remote origin "refs/heads/$branch")" ]; then
-            gitgh push origin "HEAD:refs/heads/$branch"
+          pending=$(gitgh ls-remote --heads origin 'refs/heads/catalog/*')
+          if [ -n "$pending" ]; then
+            echo 'Review existing catalog branches before refreshing.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          gitgh push origin "HEAD:refs/heads/$branch"
           echo "Review: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch" >> "$GITHUB_STEP_SUMMARY"
