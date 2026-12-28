@@ -23,7 +23,13 @@ Somos a divisão de código aberto da The Good Coder. Nossa missão é transform
 
 ## Projetos públicos
 
-Ainda não publicamos projetos de software de código aberto. As divisões descrevem nosso escopo, não produtos disponíveis. [Consultar repositórios públicos](https://github.com/orgs/thegoodcoder-labs/repositories).
+<!-- catalog:start -->
+
+Nenhum projeto elegível no catálogo por enquanto.
+
+<!-- catalog:end -->
+
+As divisões descrevem nosso escopo, não produtos disponíveis. [Consultar repositórios públicos](https://github.com/orgs/thegoodcoder-labs/repositories) · [Critérios do catálogo](../docs/operations.md).
 
 **Tecnologias:** este perfil utiliza Markdown, SVG e YAML. Cada projeto documentará sua própria stack e versões compatíveis.
 

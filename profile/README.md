@@ -23,7 +23,13 @@ We are the open source division of The Good Coder. Our mission is to turn recurr
 
 ## Public projects
 
-No open source software projects have been published yet. These divisions describe our scope, not available products. [Browse public repositories](https://github.com/orgs/thegoodcoder-labs/repositories).
+<!-- catalog:start -->
+
+No eligible projects in the catalog yet.
+
+<!-- catalog:end -->
+
+These divisions describe our scope, not available products. [Browse public repositories](https://github.com/orgs/thegoodcoder-labs/repositories) · [Catalog criteria](../docs/operations.md).
 
 **Technology:** This profile uses Markdown, SVG and YAML. Each project will document its own stack and supported versions.
 

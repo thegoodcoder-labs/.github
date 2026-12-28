@@ -1,0 +1,19 @@
+name: Labs project quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check project entry points
+        run: |
+          set -eu
+          test -s README.md
+          grep -Eq '^# .+' README.md
+          test -s LICENSE || test -s LICENSE.md || test -s LICENSE.txt
+          git -c core.whitespace=trailing-space diff-tree --check --root -r HEAD

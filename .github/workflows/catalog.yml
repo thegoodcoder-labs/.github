@@ -1,0 +1,37 @@
+name: Project catalog
+on:
+  schedule:
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/catalog.py', '.github/workflows/catalog.yml']
+permissions: {}
+concurrency: labs-catalog
+jobs:
+  catalog:
+    if: github.repository == 'thegoodcoder-labs/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/catalog.py
+      - name: Prepare a review branch only on change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- profile/README.md profile/README.pt-BR.md
+          if git diff --cached --quiet; then echo 'Catalog current'; exit 0; fi
+          git diff --cached --check
+          branch="catalog/$(git write-tree)"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public project catalog'
+          gitgh() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
+          if [ -z "$(gitgh ls-remote origin "refs/heads/$branch")" ]; then
+            gitgh push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "Review: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch" >> "$GITHUB_STEP_SUMMARY"
